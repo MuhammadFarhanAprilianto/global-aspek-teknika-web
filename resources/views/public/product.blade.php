@@ -91,13 +91,12 @@
     <!-- Hero Section (Product Video Background - Expanded Full-Height like About Us, Title Bottom-Aligned) -->
     <section
         class="relative w-full min-h-[75vh] sm:min-h-[85vh] lg:min-h-[92vh] xl:min-h-[96vh] bg-black text-white text-center pt-44 sm:pt-56 pb-12 sm:pb-16 lg:pb-20 overflow-hidden flex flex-col justify-end items-center">
-        <!-- Background Video Centered Top-Bottom-Left-Right with WebM Primary and MP4 Fallback -->
+        <!-- Background Video Centered Top-Bottom-Left-Right (Product_Section01.mp4 · 20s Loop) -->
         <div
             class="absolute inset-0 z-0 overflow-hidden w-full h-full pointer-events-none flex items-center justify-center">
             <video autoplay loop muted playsinline preload="auto" class="w-full h-full object-cover object-center opacity-70"
                 style="object-position: 50% 50%; object-fit: cover;">
-                <source src="{{ asset('storage/ProductCompany.mp4') }}" type="video/mp4">
-                <source src="{{ asset('storage/ProductCompany.webm') }}" type="video/webm">
+                <source src="{{ asset('storage/Product_Section01.mp4') }}" type="video/mp4">
             </video>
             <!-- Overlay to guarantee text contrast & cinematic depth -->
             <div class="absolute inset-0 bg-black/35 backdrop-blur-[0.5px]"></div>
