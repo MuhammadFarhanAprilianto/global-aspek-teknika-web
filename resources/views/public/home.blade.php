@@ -90,683 +90,410 @@
             transition-delay: 0.32s;
         }
 
-        /* Automation Portfolio Cards: Zero Outline (Immune to Bootstrap .border) + Clean Hover */
-        #automation-portfolio .gat-portfolio-card,
-        #automation-portfolio .gat-portfolio-card:hover,
-        #automation-portfolio .gat-portfolio-card:focus {
+        /* Core Solution Bento Cards (Zero Outline/Border, Pure Colored Surfaces) */
+        #automation-portfolio .gat-bento-card,
+        #automation-portfolio .gat-bento-card:hover,
+        #automation-portfolio .gat-bento-card:focus {
             border: 0 !important;
             outline: none !important;
             text-decoration: none !important;
-            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-                        filter 0.3s ease,
-                        background-color 0.3s ease,
-                        box-shadow 0.3s ease;
+            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                        background-color 0.25s ease,
+                        filter 0.25s ease,
+                        box-shadow 0.28s ease;
         }
 
-        #automation-portfolio .gat-portfolio-card--blue:hover {
+        #automation-portfolio .gat-bento-card--blue:hover {
+            transform: translateY(-4px);
             filter: brightness(1.06);
-            box-shadow: 0 24px 54px rgba(13, 37, 84, 0.55);
+            box-shadow: 0 22px 46px rgba(13, 37, 84, 0.28);
         }
 
-        #automation-portfolio .gat-portfolio-card--white:hover {
-            background-color: #FFFFFF !important;
-            box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+        #automation-portfolio .gat-bento-card--dark:hover {
+            transform: translateY(-4px);
+            filter: brightness(1.12);
+            box-shadow: 0 22px 46px rgba(11, 15, 23, 0.26);
         }
 
-        /* Flagship CTA Pill Button: Pure White Surface (Zero Outline), Text-Only Hover to Pure Black */
-        #automation-portfolio .gat-flagship-btn {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            border: 0 !important;
-            outline: none !important;
-            border-radius: 9999px;
-            background-color: #ffffff !important;
-            color: #3367A5 !important;
-            box-shadow: 0 10px 26px rgba(9, 24, 56, 0.24);
-            transition: color 0.25s ease, box-shadow 0.25s ease;
+        #automation-portfolio .gat-bento-card--tint {
+            background-color: #EFF4FA !important;
         }
 
-        #automation-portfolio .gat-flagship-btn .gat-flagship-arrow {
-            transition: transform 0.25s ease;
-        }
-
-        #automation-portfolio .gat-flagship-btn:hover {
-            border: 0 !important;
-            outline: none !important;
-            background-color: #ffffff !important;
-            color: #000000 !important;
-            box-shadow: 0 12px 28px rgba(9, 24, 56, 0.3);
-        }
-
-        #automation-portfolio .gat-flagship-btn:hover .gat-flagship-arrow {
-            transform: translateX(4px);
+        #automation-portfolio .gat-bento-card--tint:hover {
+            transform: translateY(-4px);
+            background-color: #E3ECF7 !important;
+            box-shadow: 0 16px 34px rgba(51, 103, 165, 0.12);
         }
     </style>
 </head>
 
-<body class="overflow-x-hidden w-full max-w-full">
+<body class="overflow-x-clip w-full max-w-full">
 
     <!-- Navbar -->
     @include('components.navbar.header')
 
 
-    <!-- Single Slide Hero Section with Orbital Ecosystem -->
-    <!-- Single Slide Hero Section (Inspired by Sevensense Robotics Blueprint Layout) -->
+    <!-- Section 1: Hero (2-Column Balanced Layout: Left Headline/CTA, Right Transparent Sensor Blueprint) -->
     <section
-        class="relative w-full min-h-[calc(100vh-92px)] pt-28 sm:pt-32 lg:pt-36 pb-16 sm:pb-20 lg:pb-24 flex flex-col justify-start bg-white overflow-hidden">
+        class="relative w-full pt-28 sm:pt-32 lg:pt-36 pb-20 sm:pb-24 lg:pb-28 flex items-center bg-white overflow-hidden">
 
-        <div class="w-full px-4 sm:px-6 md:px-8 lg:px-10 xl:px-14 relative z-20">
+        <div class="container mx-auto px-6 sm:px-10 lg:px-16 relative z-20">
+            <div class="flex flex-col lg:flex-row items-center gap-8 lg:gap-10">
 
-            <!-- 1. Top-Left Engineering Headline (Tepat di Atas Gambar) -->
-            <div class="w-full text-left mb-2 sm:mb-3 pt-3 sm:pt-4 lg:pt-6">
-                <!-- Main Bold Engineering Headline -->
-                <h1
-                    class="text-3xl sm:text-4xl md:text-5xl lg:text-[50px] xl:text-[56px] font-black text-gray-950 font-['Agrandir',sans-serif] tracking-tight leading-[1.10] text-left">
-                    <span class="block text-gray-950" data-lang-en="Machine Vision &amp;" data-lang-id="Machine Vision &amp;">Machine Vision &amp;</span>
-                    <span class="block text-[#3367A5]" data-lang-en="Integrated Systems." data-lang-id="Sistem Terintegrasi.">Integrated Systems.</span>
-                </h1>
-            </div>
+                <!-- Left Column: Main Headline, Concise Value Prop & CTA -->
+                <div class="w-full lg:w-5/12 text-left reveal-on-scroll reveal-stagger-1">
+                    <h1
+                        class="text-4xl sm:text-5xl lg:text-[46px] xl:text-[54px] font-black text-gray-950 font-['Agrandir',sans-serif] tracking-tight leading-[1.08] text-left">
+                        <span class="block text-gray-950" data-lang-en="Machine Vision &amp;" data-lang-id="Machine Vision &amp;">Machine Vision &amp;</span>
+                        <span class="block text-[#3367A5] mt-1" data-lang-en="Integrated Systems." data-lang-id="Sistem Terintegrasi.">Integrated Systems.</span>
+                    </h1>
 
-            <!-- 2. Centerpiece Stage: Transparent Hardware Sensor Unit (Dinaikkan Agar Tidak Terlalu di Bawah) -->
-            <div
-                class="relative w-full max-w-6xl mx-auto flex flex-col items-center justify-center select-none py-1 sm:py-2 -mt-3 sm:-mt-6 lg:-mt-10">
-                <div class="relative w-full flex items-center justify-center">
-                    <picture class="relative z-10">
-                        <source srcset="{{ asset('images/HeroSection01_transparent.webp') }}" type="image/webp">
-                        <img src="{{ asset('images/HeroSection01_transparent.png') }}"
-                            alt="PT Global Aspect Technology - Smart Optical Vision & Inspection System"
-                            class="w-full max-h-[460px] sm:max-h-[520px] lg:max-h-[580px] object-contain block pointer-events-none drop-shadow-[0_20px_45px_rgba(0,0,0,0.06)]">
-                    </picture>
+                    <p data-lang-en="Sub-micron optical defect detection, high-speed barcode verification, and automated sorting engineered for 24/7 production lines."
+                       data-lang-id="Deteksi cacat optik sub-mikron, verifikasi barcode kecepatan tinggi, dan penyortiran otomatis untuk lini produksi 24/7."
+                        class="text-sm sm:text-base text-gray-600 font-['Questrial',sans-serif] leading-relaxed mt-4 max-w-md">
+                        Sub-micron optical defect detection, high-speed barcode verification, and automated sorting engineered for 24/7 production lines.
+                    </p>
 
-                    <!-- Technical Sub-Narrative Placed in Lower-Right (Safe Across Tablet, Laptop & Desktop) -->
-                    <div
-                        class="hidden md:block absolute bottom-4 lg:bottom-8 right-0 md:translate-x-0 xl:translate-x-8 max-w-[270px] lg:max-w-[310px] text-left pointer-events-auto z-20">
-                        <div data-lang-en="High-Speed Vision Inspection" data-lang-id="Inspeksi Visual Kecepatan Tinggi"
-                            class="text-[11px] lg:text-xs font-bold text-gray-900 uppercase tracking-wider font-['Poppins']">
-                            High-Speed Vision Inspection
-                        </div>
-                        <p data-lang-en="Sub-micron optical defect detection, high-speed barcode verification, and automated sorting engineered for 24/7 manufacturing reliability." data-lang-id="Deteksi cacat optik sub-mikron, verifikasi barcode berkecepatan tinggi, dan penyortiran otomatis untuk keandalan produksi 24/7."
-                            class="text-[11px] lg:text-xs text-gray-600 font-['Poppins'] leading-relaxed mt-1">
-                            Sub-micron optical defect detection, high-speed barcode verification, and automated sorting engineered for
-                            24/7 manufacturing reliability.
-                        </p>
-                        <div class="mt-2.5">
-                            <a href="{{ route('inspection') }}"
-                                class="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#3367A5] hover:text-[#255187] transition font-['Poppins']">
+                    <div class="mt-6 flex flex-wrap items-center gap-3">
+                        <a href="{{ route('inspection') }}"
+                            class="group relative inline-flex items-center justify-center overflow-hidden px-6 py-3 rounded-full bg-gray-950 text-white text-xs sm:text-sm font-semibold font-['Questrial',sans-serif] shadow-[0_6px_18px_rgba(0,0,0,0.14)] hover:shadow-[0_8px_22px_rgba(51,103,165,0.35)] active:scale-95 whitespace-nowrap"
+                            style="transition: all 600ms cubic-bezier(0.25, 1, 0.5, 1);">
+                            <span
+                                class="absolute inset-0 bg-[#3367A5] rounded-full -translate-x-full group-hover:translate-x-0"
+                                style="transition: transform 600ms cubic-bezier(0.25, 1, 0.5, 1);"></span>
+                            <span class="relative z-10 inline-flex items-center gap-2">
                                 <span data-lang-en="Explore Vision Systems" data-lang-id="Jelajahi Sistem Vision">Explore Vision Systems</span>
-                                <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                                <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
                                     fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
                                         d="M14 5l7 7m0 0l-7 7m7-7H3" />
                                 </svg>
-                            </a>
-                        </div>
-                    </div>
-                </div>
+                            </span>
+                        </a>
 
-                <!-- Mobile View for Technical Sub-Narrative (Cleanly positioned below image on small screens) -->
-                <div class="md:hidden w-full max-w-sm text-left mt-3 px-2">
-                    <div data-lang-en="Machine Vision &amp; AI Integration" data-lang-id="Integrasi Machine Vision &amp; AI"
-                        class="text-xs font-bold text-gray-900 uppercase tracking-wider font-['Poppins']">
-                        Machine Vision &amp; AI Integration
-                    </div>
-                    <p data-lang-en="Sub-micron optical inspection, automated packaging, and Tier-1 PLC telemetry engineered for 24/7 reliability." data-lang-id="Inspeksi optik sub-mikron, pengemasan otomatis, dan telemetri PLC Tier-1 yang dirancang untuk keandalan 24/7."
-                        class="text-xs text-gray-600 font-['Poppins'] leading-relaxed mt-1">
-                        Sub-micron optical inspection, automated packaging, and Tier-1 PLC telemetry engineered for 24/7
-                        reliability.
-                    </p>
-                    <div class="mt-2.5">
                         <a href="{{ route('product') }}"
-                            class="inline-flex items-center gap-1 text-xs font-semibold text-[#3367A5] font-['Poppins']">
-                            <span data-lang-en="Explore Solutions &rarr;" data-lang-id="Jelajahi Solusi &rarr;">Explore Solutions &rarr;</span>
+                            class="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-gray-300 hover:border-gray-950 text-gray-800 hover:text-gray-950 text-xs sm:text-sm font-semibold font-['Questrial',sans-serif] transition-colors duration-200">
+                            <span data-lang-en="Browse Products" data-lang-id="Lihat Produk">Browse Products</span>
                         </a>
                     </div>
                 </div>
-            </div>
 
+                <!-- Right Column: Transparent Hardware Sensor Unit -->
+                <div class="w-full lg:w-7/12 flex items-center justify-center lg:justify-end select-none reveal-on-scroll reveal-stagger-2">
+                    <picture class="relative z-10 w-full flex justify-center lg:justify-end">
+                        <source srcset="{{ asset('images/HeroSection01_transparent.webp') }}" type="image/webp">
+                        <img src="{{ asset('images/HeroSection01_transparent.png') }}"
+                            alt="PT Global Aspect Technology - Smart Optical Vision & Inspection System"
+                            class="w-full max-h-[320px] sm:max-h-[400px] lg:max-h-[460px] object-contain block pointer-events-none drop-shadow-[0_20px_45px_rgba(0,0,0,0.06)]">
+                    </picture>
+                </div>
+
+            </div>
         </div>
 
-        <!-- Seamless Smoky Dark Gradient Transition from Hero (White) into Section 1 (Black) -->
+        <!-- Seamless Smoky Gradient Transition into Dark Overview (Consistent 48/64/80px Height) -->
         <div
             class="absolute bottom-0 left-0 right-0 h-12 sm:h-16 lg:h-20 bg-gradient-to-b from-transparent via-black/40 to-black pointer-events-none z-10">
         </div>
     </section>
 
-    <!-- Floating Badge Animations -->
-    <style>
-        @keyframes floatSlow1 {
-
-            0%,
-            100% {
-                transform: translateY(0px) scale(1);
-            }
-
-            50% {
-                transform: translateY(-8px) scale(1.02);
-            }
-        }
-
-        @keyframes floatSlow2 {
-
-            0%,
-            100% {
-                transform: translateY(0px) scale(1);
-            }
-
-            50% {
-                transform: translateY(10px) scale(0.98);
-            }
-        }
-
-        @keyframes floatSlow3 {
-
-            0%,
-            100% {
-                transform: translateX(0px) translateY(0px);
-            }
-
-            50% {
-                transform: translateX(-5px) translateY(-6px);
-            }
-        }
-
-        .animate-float-1 {
-            animation: floatSlow1 5s ease-in-out infinite;
-        }
-
-        .animate-float-2 {
-            animation: floatSlow2 6s ease-in-out infinite 0.8s;
-        }
-
-        .animate-float-3 {
-            animation: floatSlow3 5.5s ease-in-out infinite 1.5s;
-        }
-    </style>
-
-
-
-    <!-- Section 1: Welcome & Company Overview -->
-    <section class="relative bg-black text-white py-16 sm:py-20 lg:py-24 overflow-hidden">
-        <!-- Ambient Radial Glow Accents -->
-        <div class="absolute top-1/4 -left-48 w-96 h-96 bg-[#3367A5]/15 rounded-full blur-[120px] pointer-events-none">
-        </div>
-        <div
-            class="absolute bottom-10 right-0 w-[500px] h-[500px] bg-[#3367A5]/10 rounded-full blur-[140px] pointer-events-none">
-        </div>
+    <!-- Section 2: Company Overview + Moving Simulation Video (Unified Dark Section) -->
+    <section class="relative bg-black text-white py-14 sm:py-16 lg:py-20 overflow-hidden">
+        <div class="absolute top-1/4 -left-48 w-96 h-96 bg-[#3367A5]/15 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-8 right-0 w-[420px] h-[420px] bg-[#3367A5]/10 rounded-full blur-[140px] pointer-events-none"></div>
 
         <div class="container mx-auto px-6 sm:px-10 lg:px-16 relative z-10">
-            <!-- Section 1 Tagline Banner -->
-            <div class="text-center mb-12 sm:mb-14 lg:mb-16 reveal-on-scroll">
-                <h2 data-lang-en="We Are The Solution Partner In Automation Industry" data-lang-id="Mitra Solusi Tepercaya Anda di Industri Otomasi"
-                    class="text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-normal text-white font-['Agrandir',sans-serif] leading-snug tracking-tight">
-                    We Are The Solution Partner In Automation Industry
-                </h2>
-            </div>
+            <div class="flex flex-col lg:flex-row items-center gap-10 lg:gap-14">
 
-            <div class="flex flex-col lg:flex-row items-stretch gap-10 lg:gap-12 xl:gap-16">
-
-                <!-- Left Column: Content (Headline, Narrative & Elevated Stats - Vertically Centered with Right Card) -->
-                <div
-                    class="w-full lg:w-1/2 text-left pt-0 flex flex-col justify-center reveal-on-scroll reveal-stagger-1">
-                    <div class="flex flex-col justify-start">
-                        <!-- Main Headline (2 Baris Rata Kiri dengan Jarak Baris Proporsional) -->
-                        <h2
-                            class="text-3xl sm:text-4xl lg:text-[44px] xl:text-[48px] font-extrabold text-white font-['Agrandir',sans-serif] leading-[1.22] tracking-tight mb-5 lg:mb-6 text-left">
-                            <span class="block sm:whitespace-nowrap" data-lang-en="Welcome to the" data-lang-id="Selamat Datang di">Welcome to the</span>
-                            <span class="block sm:whitespace-nowrap mt-1" data-lang-en="Industry 4.0 Revolution" data-lang-id="Revolusi Industri 4.0">Industry 4.0 Revolution</span>
-                        </h2>
-
-                        <!-- Narrative Summary Paragraph (Line Spacing Proporsional & Rapi) -->
-                        <p data-lang-en="Founded in 2017, &lt;strong class=&quot;text-white font-semibold&quot;&gt;PT. Global Aspect Technology&lt;/strong&gt; specializes in delivering tailored integrated systems in automation, software development, monitoring, and control for manufacturing and non-industrial sectors of all scales. As Industry 4.0 transforms modern production, we empower businesses to harness cutting-edge technologies—such as the Internet of Things (IoT), artificial intelligence (AI), and real-time cloud telemetry—to streamline operations, enhance decision-making, and reduce costs. Our close collaborative approach and end-to-end integration expertise ensure high efficiency, reliability, and long-term agility in an ever-evolving digital landscape."
-                           data-lang-id="Didirikan pada tahun 2017, &lt;strong class=&quot;text-white font-semibold&quot;&gt;PT. Global Aspect Technology&lt;/strong&gt; berfokus dalam menghadirkan sistem terintegrasi khusus pada bidang otomasi, pengembangan perangkat lunak, pemantauan, dan pengendalian untuk sektor manufaktur maupun non-industri di berbagai skala. Seiring perkembangan Industri 4.0, kami memberdayakan pelaku industri melalui pemanfaatan teknologi mutakhir—seperti Internet of Things (IoT), kecerdasan buatan (AI), dan telemetri cloud real-time—untuk menyederhanakan alur operasional, mempercepat pengambilan keputusan, dan menghemat biaya. Pendekatan kolaboratif dan keahlian integrasi menyeluruh kami menjamin efisiensi tinggi, keandalan maksimal, dan fleksibilitas jangka panjang di era digital yang dinamis."
-                            class="text-sm sm:text-base lg:text-[15px] xl:text-base text-gray-300 font-['Agrandir',sans-serif] leading-[1.65] text-justify mb-0">
-                            Founded in 2017, <strong class="text-white font-semibold">PT. Global Aspect
-                                Technology</strong> specializes in delivering tailored integrated systems in automation,
-                            software development, monitoring, and control for manufacturing and non-industrial sectors
-                            of all scales. As Industry 4.0 transforms modern production, we empower businesses to
-                            harness cutting-edge technologies—such as the Internet of Things (IoT), artificial
-                            intelligence (AI), and real-time cloud telemetry—to streamline operations, enhance
-                            decision-making, and reduce costs. Our close collaborative approach and end-to-end
-                            integration expertise ensure high efficiency, reliability, and long-term agility in an
-                            ever-evolving digital landscape.
-                        </p>
-                    </div>
-
-                    <!-- Stats & CTA Row (Dinaikkan Tepat di Bawah Paragraf) -->
-                    <div
-                        class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-4 mt-6 sm:mt-8 pt-6">
-                        <!-- Stats Group (Verified Real Data from D:\GAT-Teknisi) -->
-                        <div class="flex items-center gap-4 sm:gap-6 lg:gap-5 xl:gap-6">
-                            <!-- Stat 1: Year -->
-                            <div>
-                                <div
-                                    class="text-2xl sm:text-3xl font-black text-white tracking-tight font-['Agrandir',sans-serif]">
-                                    2017</div>
-                                <div data-lang-en="Established" data-lang-id="Tahun Berdiri" class="text-xs text-gray-400 font-['Questrial',sans-serif] mt-0.5">
-                                    Established</div>
-                            </div>
-
-                            <!-- Divider -->
-                            <div class="h-7 w-px bg-white/20"></div>
-
-                            <!-- Stat 2: Projects Delivered (Verified D:\GAT-Teknisi) -->
-                            <div>
-                                <div
-                                    class="text-2xl sm:text-3xl font-black text-white tracking-tight font-['Agrandir',sans-serif]">
-                                    200+</div>
-                                <div data-lang-en="Projects Delivered" data-lang-id="Proyek Terselesaikan" class="text-xs text-gray-400 font-['Questrial',sans-serif] mt-0.5">
-                                    Projects Delivered</div>
-                            </div>
-
-                            <!-- Divider -->
-                            <div class="h-7 w-px bg-white/20"></div>
-
-                            <!-- Stat 3: Partner Companies (203 clients in D:\GAT-Teknisi) -->
-                            <div>
-                                <div
-                                    class="text-2xl sm:text-3xl font-black text-[#7FB0EA] tracking-tight font-['Agrandir',sans-serif]">
-                                    200+</div>
-                                <div data-lang-en="Partner Companies" data-lang-id="Mitra Perusahaan" class="text-xs text-gray-400 font-['Questrial',sans-serif] mt-0.5">
-                                    Partner Companies</div>
-                            </div>
-                        </div>
-
-                        <!-- CTA Button (Gliding Red Wipe Button like Get A Quote) -->
-                        <div class="pt-2 sm:pt-0">
-                            <a href="{{ route('about') }}"
-                                class="group relative inline-flex items-center justify-center overflow-hidden py-3 px-5 sm:px-6 bg-white text-black hover:text-white text-xs sm:text-sm font-semibold font-['Questrial',sans-serif] tracking-wide rounded-full shadow-[0_4px_16px_rgba(0,0,0,0.2)] hover:shadow-[0_6px_22px_rgba(51,103,165,0.4)] active:scale-95 whitespace-nowrap"
-                                style="transition: all 1000ms cubic-bezier(0.25, 1, 0.5, 1);">
-                                <!-- Red Wipe Layer from Left to Right -->
-                                <span
-                                    class="absolute inset-0 bg-[#3367A5] rounded-full -translate-x-full group-hover:translate-x-0"
-                                    style="transition: transform 1000ms cubic-bezier(0.25, 1, 0.5, 1);"></span>
-
-                                <!-- Text & Arrow Layer -->
-                                <span class="relative z-10 flex items-center gap-2">
-                                    <span data-lang-en="Explore Our Story" data-lang-id="Pelajari Kisah Kami">Explore Our Story</span>
-                                    <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
-                                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                            d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                                    </svg>
-                                </span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Column: Interactive Smart Factory & Productivity Bento Grid -->
-                <div class="w-full lg:w-1/2 flex justify-center lg:justify-end reveal-on-scroll reveal-stagger-2">
-                    <div
-                        class="w-full max-w-xl xl:max-w-2xl h-full bg-white rounded-3xl shadow-[0_25px_70px_rgba(0,0,0,0.5)] border border-gray-100 overflow-hidden flex flex-col justify-between p-5 sm:p-6 lg:p-7 gap-5 text-gray-900 select-none">
-
-                        <!-- Top Bento Card: Overview Video Showcase (Autoplay & Loop) -->
-                        <div
-                            class="w-full bg-[#FAFAFA] rounded-2xl overflow-hidden border border-gray-100/90 shadow-[0_2px_12px_rgba(0,0,0,0.03)] transition-all duration-300 hover:shadow-md relative flex items-center justify-center">
-                            <video autoplay loop muted playsinline preload="auto"
-                                class="w-full h-auto object-cover rounded-2xl block">
-                                <source src="{{ asset('storage/OverView Card.mp4') }}" type="video/mp4">
-                            </video>
-                        </div>
-
-                        <!-- Bottom Stack: 2 Cards (Arranged Vertically: Atas-Bawah) -->
-                        <div class="flex flex-col gap-3 sm:gap-3.5 mt-auto">
-
-                            <!-- Card 1 (Atas): Hardware Integration -->
-                            <div
-                                class="bg-[#FAFAFA] rounded-2xl p-4 sm:p-5 border border-gray-100/90 shadow-[0_2px_12px_rgba(0,0,0,0.03)] flex flex-col justify-center transition-all duration-300 hover:shadow-md">
-                                <div>
-                                    <h4 data-lang-en="In-Line Vision Integration" data-lang-id="Integrasi Vision In-Line"
-                                        class="text-sm sm:text-base font-bold font-['Agrandir',sans-serif] text-gray-950">
-                                        In-Line Vision Integration
-                                    </h4>
-                                    <p data-lang-en="Seamlessly synchronized with industrial PLCs, high-speed conveyors, and automated defect rejection systems." data-lang-id="Sinkronisasi mulus dengan PLC industri, konveyor jalur produksi, dan sistem penolakan cacat otomatis."
-                                        class="text-xs text-gray-500 font-['Questrial',sans-serif] mt-1 sm:mt-1.5 leading-relaxed">
-                                        Seamlessly synchronized with industrial PLCs, high-speed conveyors, and automated defect
-                                        rejection systems.
-                                    </p>
-                                </div>
-                            </div>
-
-                            <!-- Card 2 (Bawah): 3X Inspection Throughput -->
-                            <div
-                                class="bg-[#FAFAFA] rounded-2xl p-4 sm:p-5 border border-gray-100/90 shadow-[0_2px_12px_rgba(0,0,0,0.03)] flex flex-col justify-center transition-all duration-300 hover:shadow-md">
-                                <div>
-                                    <div class="flex items-center gap-2">
-                                        <span
-                                            class="text-2xl sm:text-3xl font-black font-['Agrandir',sans-serif] text-gray-950 tracking-tight leading-none">
-                                            3X
-                                        </span>
-                                        <span
-                                            class="text-base sm:text-lg font-bold text-gray-300 tracking-wider select-none">
-                                            &rsaquo;&rsaquo;&rsaquo;&rsaquo;
-                                        </span>
-                                    </div>
-                                    <p data-lang-en="Boost quality inspection throughput by up to 3X with automated optical defect detection and zero-defect sorting." data-lang-id="Tingkatkan kapasitas inspeksi mutu hingga 3X lipat dengan deteksi cacat optik otomatis dan sortasi nol cacat."
-                                        class="text-xs text-gray-500 font-['Questrial',sans-serif] leading-relaxed mt-1 sm:mt-1.5">
-                                        Boost quality inspection throughput by up to 3X with automated optical defect detection and
-                                        zero-defect sorting.
-                                    </p>
-                                </div>
-                            </div>
-
-                        </div>
-
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Section 2: Providing Professional Solutions & Elevating Industrial Experience (Unified Section) -->
-    <section class="relative w-full bg-white text-black pt-24 sm:pt-28 lg:pt-36 pb-14 sm:pb-18 lg:pb-24 overflow-hidden">
-        <!-- Seamless Smoky Dark Gradient / Shadow Transition from Section 1 (Black) into Section 2 (White) -->
-        <div
-            class="absolute top-0 left-0 right-0 h-12 sm:h-16 lg:h-20 bg-gradient-to-b from-black via-black/40 to-transparent pointer-events-none z-10">
-        </div>
-
-        <div class="container mx-auto px-6 sm:px-10 lg:px-16 relative z-10">
-            <!-- Top Tagline Banner Header (Diberi Jarak Lega dari Bayangan Hitam) -->
-            <div class="text-center pt-2 sm:pt-4 mb-10 sm:mb-12 lg:mb-14 reveal-on-scroll">
-                <h2 data-lang-en="Providing Professional And Reliable Solutions For Various Industry" data-lang-id="Menyediakan Solusi Profesional dan Tepercaya untuk Berbagai Industri"
-                    class="text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-normal font-['Questrial',sans-serif] text-black leading-snug tracking-tight">
-                    Providing Professional And Reliable Solutions For Various Industry
-                </h2>
-            </div>
-
-            <!-- Video Simulation Showcase (Autoplay, Loop, Muted) -->
-            <div
-                class="w-full max-w-5xl mx-auto mb-10 sm:mb-12 lg:mb-16 rounded-2xl sm:rounded-3xl overflow-hidden border border-gray-100 shadow-[0_12px_45px_rgba(0,0,0,0.08)] bg-neutral-100 reveal-on-scroll">
-                <video autoplay loop muted playsinline preload="auto"
-                    class="w-full h-auto object-cover rounded-2xl sm:rounded-3xl block">
-                    <source src="{{ asset('storage/VideoSection02.mp4') }}" type="video/mp4">
-                </video>
-            </div>
-
-            <!-- Content Row: Kiri (Headline Diperbesar) & Kanan (Narasi & Tombol) -->
-            <div
-                class="w-full max-w-5xl mx-auto flex flex-col md:flex-row items-start justify-between gap-8 sm:gap-10 lg:gap-14 reveal-on-scroll">
-                <!-- Sisi Kiri (Gambar 1): Main Headline Diperbesar (3 Baris Rata Kiri) -->
-                <div class="w-full md:w-1/2 text-left">
+                <!-- Left Column: Concise Industry 4.0 Headline, Summary, Stats & Story CTA -->
+                <div class="w-full lg:w-1/2 text-left flex flex-col justify-center reveal-on-scroll reveal-stagger-1">
                     <h2
-                        class="text-4xl sm:text-5xl md:text-5xl lg:text-[64px] xl:text-[74px] font-extrabold font-['Agrandir',sans-serif] text-black leading-[1.05] tracking-tight">
-                        <span class="block" data-lang-en="Elevating the" data-lang-id="Meningkatkan">Elevating the</span>
-                        <span class="block mt-1 sm:mt-1.5" data-lang-en="Industrial" data-lang-id="Pengalaman">Industrial</span>
-                        <span class="block mt-1 sm:mt-1.5" data-lang-en="Experience" data-lang-id="Industri">Experience</span>
+                        class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-white font-['Agrandir',sans-serif] leading-[1.16] tracking-tight mb-4 text-left">
+                        <span class="block" data-lang-en="Welcome to the" data-lang-id="Selamat Datang di">Welcome to the</span>
+                        <span class="block mt-1" data-lang-en="Industry 4.0 Revolution" data-lang-id="Revolusi Industri 4.0">Industry 4.0 Revolution</span>
                     </h2>
-                </div>
 
-                <!-- Sisi Kanan (Gambar 2): Narrative Paragraph & CTA Button -->
-                <div class="w-full md:w-1/2 text-left flex flex-col items-start justify-start">
-                    <p data-lang-en="Transforming traditional manufacturing into intelligent, high-efficiency ecosystems, we engineer bespoke automation systems, advanced PLC programming, and precision robotics tailored to meet the complex demands of modern high-speed industrial environments. By embedding smart IoT telemetry, machine vision inspection, and real-time cloud data, we empower enterprises to eliminate operational bottlenecks, optimize productivity, and significantly reduce operating costs while establishing a resilient foundation for continuous industrial innovation."
-                       data-lang-id="Mentransformasi manufaktur konvensional menjadi ekosistem cerdas berkecepatan tinggi, kami merekayasa sistem otomasi khusus, pemrograman PLC tingkat lanjut, dan robotika presisi yang disesuaikan untuk menjawab tantangan industri modern. Dengan mengintegrasikan telemetri cerdas IoT, inspeksi machine vision, dan data cloud real-time, kami membantu perusahaan mengatasi kendala operasional, memaksimalkan produktivitas, serta menekan biaya produksi secara signifikan sekaligus membangun fondasi yang tangguh bagi inovasi industri berkelanjutan."
-                        class="text-sm sm:text-base lg:text-base xl:text-lg text-gray-600 font-['Questrial',sans-serif] leading-[1.65] text-justify">
-                        Transforming traditional manufacturing into intelligent, high-efficiency ecosystems, we
-                        engineer bespoke automation systems, advanced PLC programming, and precision robotics tailored
-                        to meet the complex demands of modern high-speed industrial environments. By embedding smart IoT
-                        telemetry, machine vision inspection, and real-time cloud data, we empower enterprises to
-                        eliminate operational bottlenecks, optimize productivity, and significantly reduce operating
-                        costs while establishing a resilient foundation for continuous industrial innovation.
+                    <p data-lang-en="Founded in 2017, &lt;strong class=&quot;text-white font-semibold&quot;&gt;PT. Global Aspect Technology&lt;/strong&gt; delivers tailored machine vision inspection, PLC/SCADA control, automated packaging, and real-time IoT telemetry for modern manufacturing."
+                       data-lang-id="Didirikan pada tahun 2017, &lt;strong class=&quot;text-white font-semibold&quot;&gt;PT. Global Aspect Technology&lt;/strong&gt; menghadirkan inspeksi machine vision, kontrol PLC/SCADA, pengemasan otomatis, dan telemetri IoT real-time untuk manufaktur modern."
+                        class="text-sm sm:text-base text-gray-300 font-['Questrial',sans-serif] leading-[1.65] mb-0">
+                        Founded in 2017, <strong class="text-white font-semibold">PT. Global Aspect Technology</strong> delivers tailored machine vision inspection, PLC/SCADA control, automated packaging, and real-time IoT telemetry for modern manufacturing.
                     </p>
-                    <div class="mt-6 sm:mt-8">
+
+                    <!-- Compact Stats + CTA Row -->
+                    <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-5 mt-7 pt-6 border-t border-white/10">
+                        <div class="flex items-center gap-5 sm:gap-6">
+                            <div>
+                                <div class="text-2xl sm:text-3xl font-black text-white tracking-tight font-['Agrandir',sans-serif]">2017</div>
+                                <div data-lang-en="Established" data-lang-id="Tahun Berdiri" class="text-xs text-gray-400 font-['Questrial',sans-serif] mt-0.5">Established</div>
+                            </div>
+                            <div class="h-7 w-px bg-white/20"></div>
+                            <div>
+                                <div class="text-2xl sm:text-3xl font-black text-white tracking-tight font-['Agrandir',sans-serif]">200+</div>
+                                <div data-lang-en="Projects" data-lang-id="Proyek" class="text-xs text-gray-400 font-['Questrial',sans-serif] mt-0.5">Projects</div>
+                            </div>
+                            <div class="h-7 w-px bg-white/20"></div>
+                            <div>
+                                <div class="text-2xl sm:text-3xl font-black text-[#7FB0EA] tracking-tight font-['Agrandir',sans-serif]">200+</div>
+                                <div data-lang-en="Partners" data-lang-id="Mitra" class="text-xs text-gray-400 font-['Questrial',sans-serif] mt-0.5">Partners</div>
+                            </div>
+                        </div>
+
                         <a href="{{ route('about') }}"
-                            class="group relative inline-flex items-center justify-center overflow-hidden px-8 py-3.5 sm:py-4 bg-gradient-to-b from-[#24262c] to-[#121316] text-white text-base sm:text-lg font-normal tracking-wide rounded-full border border-neutral-700/60 shadow-[0_4px_16px_rgba(0,0,0,0.25),inset_0_1px_1px_rgba(255,255,255,0.2)] hover:shadow-[0_6px_22px_rgba(51,103,165,0.4)] hover:border-[#3367A5]/60 active:scale-95 whitespace-nowrap font-['Questrial',sans-serif]"
-                            style="transition: all 1000ms cubic-bezier(0.25, 1, 0.5, 1);">
-                            <!-- Red Wipe Layer from Left to Right -->
+                            class="group relative inline-flex items-center justify-center overflow-hidden py-3 px-5 sm:px-6 bg-white text-black hover:text-white text-xs sm:text-sm font-semibold font-['Questrial',sans-serif] tracking-wide rounded-full shadow-[0_4px_16px_rgba(0,0,0,0.2)] hover:shadow-[0_6px_22px_rgba(51,103,165,0.4)] active:scale-95 whitespace-nowrap"
+                            style="transition: all 600ms cubic-bezier(0.25, 1, 0.5, 1);">
                             <span
                                 class="absolute inset-0 bg-[#3367A5] rounded-full -translate-x-full group-hover:translate-x-0"
-                                style="transition: transform 1000ms cubic-bezier(0.25, 1, 0.5, 1);"></span>
-
-                            <!-- Text Layer -->
-                            <span data-lang-en="Explore Our About Us" data-lang-id="Tentang Kami Selengkapnya" class="relative z-10 font-['Questrial',sans-serif]">
-                                Explore Our About Us
+                                style="transition: transform 600ms cubic-bezier(0.25, 1, 0.5, 1);"></span>
+                            <span class="relative z-10 flex items-center gap-2">
+                                <span data-lang-en="Explore Story" data-lang-id="Kisah Kami">Explore Story</span>
+                                <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
+                                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                        d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                                </svg>
                             </span>
                         </a>
                     </div>
                 </div>
-            </div>
-        </div>
 
-        <!-- Seamless Smoky Dark Gradient Transition from Section 2 (White) into Section 3 (Pure Black #000000) -->
-        <div
-            class="absolute bottom-0 left-0 right-0 h-12 sm:h-16 lg:h-20 bg-gradient-to-b from-transparent via-black/40 to-black pointer-events-none z-10">
-        </div>
-    </section>
-
-    <!-- Section 3: Core Industrial Automation & Machinery Solutions (Layout B: 1 Flagship + 3 + 2, Zero Outline, Pure Black #000000) -->
-    <section id="automation-portfolio" class="relative w-full bg-black text-white py-20 sm:py-24 lg:py-28 overflow-hidden">
-        <div class="container mx-auto px-6 sm:px-10 lg:px-16 relative z-10">
-            <!-- Split Section Header -->
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 sm:pb-10 mb-8 sm:mb-10 reveal-on-scroll">
-                <div class="max-w-3xl space-y-2.5">
-                    <h2 data-lang-en="Engineered Automation Systems &amp; Industrial Machinery" data-lang-id="Sistem Otomasi Rekayasa &amp; Mesin Industri"
-                        class="text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-white font-['Agrandir',sans-serif] tracking-tight leading-[1.12]">
-                        Engineered Automation Systems &amp; Industrial Machinery
-                    </h2>
+                <!-- Right Column: Real Moving Machine Simulation Video -->
+                <div class="w-full lg:w-1/2 flex justify-center lg:justify-end reveal-on-scroll reveal-stagger-2">
+                    <div class="relative w-full max-w-xl bg-white rounded-3xl p-2.5 sm:p-3.5 shadow-[0_25px_70px_rgba(0,0,0,0.5)]">
+                        <div class="w-full bg-[#F5F5F7] rounded-2xl overflow-hidden">
+                            <video autoplay loop muted playsinline preload="auto"
+                                class="w-full h-auto aspect-video object-cover rounded-2xl block">
+                                <source src="{{ asset('storage/VideoSection02.mp4') }}" type="video/mp4">
+                            </video>
+                        </div>
+                    </div>
                 </div>
-                <p data-lang-en="Six specialized engineering divisions built for precision manufacturing across Indonesia."
-                   data-lang-id="Enam divisi rekayasa spesialis untuk kebutuhan manufaktur presisi di seluruh Indonesia."
-                    class="text-sm sm:text-base text-slate-300 font-['Questrial',sans-serif] leading-relaxed max-w-sm lg:text-right">
-                    Six specialized engineering divisions built for precision manufacturing across Indonesia.
-                </p>
-            </div>
-
-            <!-- Responsive Grid: 1-Col Mobile -> 12-Col Desktop (Zero Horizontal Clipping on Phones) -->
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6">
-
-                <!-- 01 · Flagship Full-Width Card (Corporate Royal Blue) : PLC, Sensors & Control Automation -->
-                <a href="{{ route('plc-progamming') }}"
-                    class="gat-portfolio-card gat-portfolio-card--blue group md:col-span-12 min-w-0 relative rounded-2xl sm:rounded-[28px] p-6 sm:p-9 lg:p-11 flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-7 shadow-[0_20px_50px_rgba(13,37,84,0.45)] reveal-on-scroll reveal-stagger-1"
-                    style="background: linear-gradient(135deg, #0D2554 0%, #244E81 55%, #3367A5 100%);">
-                    <div class="space-y-3 max-w-2xl min-w-0">
-                        <h3 data-lang-en="PLC, Sensors &amp; Control Automation" data-lang-id="Otomasi PLC, Sensor &amp; Kontrol"
-                            class="text-2xl sm:text-3xl lg:text-[32px] font-bold font-['Agrandir',sans-serif] text-white tracking-tight leading-tight">
-                            PLC, Sensors &amp; Control Automation
-                        </h3>
-                        <p data-lang-en="Custom electrical control panels, multi-brand PLC programming (Siemens, Mitsubishi, Omron), precision process sensors, and synchronized HMI motion control."
-                           data-lang-id="Panel kontrol listrik kustom, pemrograman PLC multi-merek (Siemens, Mitsubishi, Omron), sensor proses presisi, dan kontrol gerak HMI tersinkronisasi."
-                            class="text-sm sm:text-base text-slate-100 font-['Questrial',sans-serif] leading-relaxed">
-                            Custom electrical control panels, multi-brand PLC programming (Siemens, Mitsubishi, Omron), precision process sensors, and synchronized HMI motion control.
-                        </p>
-                    </div>
-
-                    <div class="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end justify-between gap-4 shrink-0 pt-3 sm:pt-5 lg:pt-0 min-w-0">
-                        <div class="text-xs sm:text-sm text-white/90 font-['Questrial',sans-serif] tracking-wide"
-                            data-lang-en="Multi-Brand PLC · Precision Sensors · HMI &amp; Panels"
-                            data-lang-id="PLC Multi-Merek · Sensor Presisi · Panel &amp; HMI">
-                            Multi-Brand PLC · Precision Sensors · HMI &amp; Panels
-                        </div>
-                        <span class="gat-flagship-btn px-5 sm:px-6 py-3 font-bold text-xs sm:text-sm font-['Agrandir',sans-serif] sm:whitespace-nowrap max-w-full">
-                            <span data-lang-en="Explore Automation &amp; Sensors" data-lang-id="Lihat Otomasi &amp; Sensor">Explore Automation &amp; Sensors</span>
-                            <svg class="gat-flagship-arrow w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                            </svg>
-                        </span>
-                    </div>
-                </a>
-
-                <!-- 02 · Row 2 Card 1 (4 Cols, Pure White) : Vision & Auto-Inspection -->
-                <a href="{{ route('inspection') }}"
-                    class="gat-portfolio-card gat-portfolio-card--white group md:col-span-4 min-w-0 rounded-2xl sm:rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-6 shadow-[0_14px_34px_rgba(0,0,0,0.35)] reveal-on-scroll reveal-stagger-1"
-                    style="background-color: #FFFFFF;">
-                    <div class="space-y-3.5">
-                        <h3 data-lang-en="Vision &amp; Auto-Inspection" data-lang-id="Sistem Visi &amp; Auto-Inspeksi"
-                            class="text-xl sm:text-[22px] font-bold font-['Agrandir',sans-serif] text-neutral-900 group-hover:text-[#3367A5] transition-colors leading-snug">
-                            Vision &amp; Auto-Inspection
-                        </h3>
-                        <p data-lang-en="Sub-micron multi-angle dimensional measurement systems (±0.001 mm accuracy) and high-speed 1D/2D optical barcode readers for automated inline QC."
-                           data-lang-id="Sistem pengukuran dimensi multi-sudut sub-mikron (akurasi ±0,001 mm) dan pembaca barcode optik 1D/2D berkecepatan tinggi untuk QC otomatis inline."
-                            class="text-sm text-neutral-600 font-['Questrial',sans-serif] leading-relaxed">
-                            Sub-micron multi-angle dimensional measurement systems (±0.001 mm accuracy) and high-speed 1D/2D optical barcode readers for automated inline QC.
-                        </p>
-                    </div>
-                    <div class="pt-2 space-y-3">
-                        <div class="text-xs text-slate-500 font-medium font-['Questrial',sans-serif]"
-                            data-lang-en="±0.001mm Accuracy · 1D/2D Barcode · Optical QC"
-                            data-lang-id="Akurasi ±0,001mm · Barcode 1D/2D · QC Optik">
-                            ±0.001mm Accuracy · 1D/2D Barcode · Optical QC
-                        </div>
-                        <div class="flex items-center justify-between text-xs sm:text-sm font-semibold text-neutral-900 group-hover:text-[#3367A5] transition-colors font-['Questrial',sans-serif]">
-                            <span data-lang-en="Explore Vision Inspection" data-lang-id="Lihat Inspeksi Vision">Explore Vision Inspection</span>
-                            <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                            </svg>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- 03 · Row 2 Card 2 (4 Cols, Pure White) : Industrial Strapping & Packaging -->
-                <a href="{{ route('strapping') }}"
-                    class="gat-portfolio-card gat-portfolio-card--white group md:col-span-4 min-w-0 rounded-2xl sm:rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-6 shadow-[0_14px_34px_rgba(0,0,0,0.35)] reveal-on-scroll reveal-stagger-2"
-                    style="background-color: #FFFFFF;">
-                    <div class="space-y-3.5">
-                        <h3 data-lang-en="Industrial Strapping &amp; Packaging" data-lang-id="Strapping &amp; Pengemasan Industri"
-                            class="text-xl sm:text-[22px] font-bold font-['Agrandir',sans-serif] text-neutral-900 group-hover:text-[#3367A5] transition-colors leading-snug">
-                            Industrial Strapping &amp; Packaging
-                        </h3>
-                        <p data-lang-en="Heavy-duty battery-powered friction welders (V2 3200N), pneumatic strapping sealers (A25), and high-tension pneumatic steel strap tools (KZ-19 8,500N)."
-                           data-lang-id="Alat las gesek bertenaga baterai tugas berat (V2 3200N), sealer strapping pneumatik (A25), dan alat strapping baja pneumatik tegangan tinggi (KZ-19 8.500N)."
-                            class="text-sm text-neutral-600 font-['Questrial',sans-serif] leading-relaxed">
-                            Heavy-duty battery-powered friction welders (V2 3200N), pneumatic strapping sealers (A25), and high-tension pneumatic steel strap tools (KZ-19 8,500N).
-                        </p>
-                    </div>
-                    <div class="pt-2 space-y-3">
-                        <div class="text-xs text-slate-500 font-medium font-['Questrial',sans-serif]"
-                            data-lang-en="Battery V2 3200N · Pneumatic A25 · Steel Band KZ-19"
-                            data-lang-id="Baterai V2 3200N · Pneumatik A25 · Tali Baja KZ-19">
-                            Battery V2 3200N · Pneumatic A25 · Steel Band KZ-19
-                        </div>
-                        <div class="flex items-center justify-between text-xs sm:text-sm font-semibold text-neutral-900 group-hover:text-[#3367A5] transition-colors font-['Questrial',sans-serif]">
-                            <span data-lang-en="Explore Strapping Solutions" data-lang-id="Lihat Solusi Strapping">Explore Strapping Solutions</span>
-                            <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                            </svg>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- 04 · Row 2 Card 3 (4 Cols, Pure White) : Industrial Coding & Marking -->
-                <a href="{{ route('laser-marking') }}"
-                    class="gat-portfolio-card gat-portfolio-card--white group md:col-span-4 min-w-0 rounded-2xl sm:rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-6 shadow-[0_14px_34px_rgba(0,0,0,0.35)] reveal-on-scroll reveal-stagger-3"
-                    style="background-color: #FFFFFF;">
-                    <div class="space-y-3.5">
-                        <h3 data-lang-en="Industrial Coding &amp; Marking" data-lang-id="Pencetakan Kode &amp; Penandaan Industri"
-                            class="text-xl sm:text-[22px] font-bold font-['Agrandir',sans-serif] text-neutral-900 group-hover:text-[#3367A5] transition-colors leading-snug">
-                            Industrial Coding &amp; Marking
-                        </h3>
-                        <p data-lang-en="High-speed Thermal Inkjet (TIJ G0510) printers and industrial laser marking for non-contact lot batch codes, expiry dates, and 2D serialization."
-                           data-lang-id="Printer Thermal Inkjet kecepatan tinggi (TIJ G0510) dan laser marking industri untuk kode lot batch non-kontak, tanggal kedaluwarsa, dan serialisasi 2D."
-                            class="text-sm text-neutral-600 font-['Questrial',sans-serif] leading-relaxed">
-                            High-speed Thermal Inkjet (TIJ G0510) printers and industrial laser marking for non-contact lot batch codes, expiry dates, and 2D serialization.
-                        </p>
-                    </div>
-                    <div class="pt-2 space-y-3">
-                        <div class="text-xs text-slate-500 font-medium font-['Questrial',sans-serif]"
-                            data-lang-en="TIJ G0510 Inkjet · Laser Marking · Batch Serialization"
-                            data-lang-id="Inkjet TIJ G0510 · Laser Marking · Serialisasi Batch">
-                            TIJ G0510 Inkjet · Laser Marking · Batch Serialization
-                        </div>
-                        <div class="flex items-center justify-between text-xs sm:text-sm font-semibold text-neutral-900 group-hover:text-[#3367A5] transition-colors font-['Questrial',sans-serif]">
-                            <span data-lang-en="Explore Coding Solutions" data-lang-id="Lihat Solusi Koding">Explore Coding Solutions</span>
-                            <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                            </svg>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- 05 · Row 3 Card 1 (6 Cols Wide, Pure White) : Software -->
-                <a href="{{ route('software') }}"
-                    class="gat-portfolio-card gat-portfolio-card--white group md:col-span-6 min-w-0 rounded-2xl sm:rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-6 shadow-[0_14px_34px_rgba(0,0,0,0.35)] reveal-on-scroll reveal-stagger-1"
-                    style="background-color: #FFFFFF;">
-                    <div class="space-y-3">
-                        <h3 data-lang-en="Software" data-lang-id="Software"
-                            class="text-xl sm:text-2xl font-bold font-['Agrandir',sans-serif] text-neutral-900 group-hover:text-[#3367A5] transition-colors leading-snug">
-                            Software
-                        </h3>
-                        <p data-lang-en="Enterprise IoT telemetry dashboards, real-time OEE line analytics, batch serialization trace &amp; track, and edge Vision AI algorithms engineered for Industry 4.0 smart factory integration."
-                           data-lang-id="Dashboard telemetri IoT enterprise, analitik OEE lini produksi real-time, serialisasi batch trace &amp; track, serta algoritma Vision AI edge untuk integrasi pabrik pintar Industri 4.0."
-                            class="text-sm text-neutral-600 font-['Questrial',sans-serif] leading-relaxed">
-                            Enterprise IoT telemetry dashboards, real-time OEE line analytics, batch serialization trace &amp; track, and edge Vision AI algorithms engineered for Industry 4.0 smart factory integration.
-                        </p>
-                    </div>
-                    <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <span class="text-xs text-slate-500 font-medium font-['Questrial',sans-serif]"
-                            data-lang-en="IoT Monitoring · OEE Analytics · Trace &amp; Track · Vision AI"
-                            data-lang-id="Monitoring IoT · Analitik OEE · Trace &amp; Track · Vision AI">
-                            IoT Monitoring · OEE Analytics · Trace &amp; Track · Vision AI
-                        </span>
-                        <span class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-neutral-900 group-hover:text-[#3367A5] transition-colors font-['Questrial',sans-serif] shrink-0">
-                            <span data-lang-en="Explore Software &amp; IoT" data-lang-id="Lihat Software &amp; IoT">Explore Software &amp; IoT</span>
-                            <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                            </svg>
-                        </span>
-                    </div>
-                </a>
-
-                <!-- 06 · Row 3 Card 2 (6 Cols Wide, Pure White) : Mechanical & Conveyor Integration -->
-                <a href="{{ route('intergrator') }}"
-                    class="gat-portfolio-card gat-portfolio-card--white group md:col-span-6 min-w-0 rounded-2xl sm:rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-6 shadow-[0_14px_34px_rgba(0,0,0,0.35)] reveal-on-scroll reveal-stagger-2"
-                    style="background-color: #FFFFFF;">
-                    <div class="space-y-3">
-                        <h3 data-lang-en="Mechanical &amp; Conveyor Integration" data-lang-id="Integrasi Mekanikal &amp; Konveyor"
-                            class="text-xl sm:text-2xl font-bold font-['Agrandir',sans-serif] text-neutral-900 group-hover:text-[#3367A5] transition-colors leading-snug">
-                            Mechanical &amp; Conveyor Integration
-                        </h3>
-                        <p data-lang-en="Precision anti-slip textured conveyor rollers, wear-resistant mechanical components, and turnkey automated modular conveyor line engineering."
-                           data-lang-id="Roller konveyor bertekstur anti-selip presisi, komponen mekanik tahan aus, dan rekayasa jalur konveyor modular otomatis siap pakai."
-                            class="text-sm text-neutral-600 font-['Questrial',sans-serif] leading-relaxed">
-                            Precision anti-slip textured conveyor rollers, wear-resistant mechanical components, and turnkey automated modular conveyor line engineering.
-                        </p>
-                    </div>
-                    <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <span class="text-xs text-slate-500 font-medium font-['Questrial',sans-serif]"
-                            data-lang-en="Anti-Slip Rollers · Modular Conveyor · Turnkey Integrator"
-                            data-lang-id="Roller Anti-Selip · Konveyor Modular · Integrator Siap Pakai">
-                            Anti-Slip Rollers · Modular Conveyor · Turnkey Integrator
-                        </span>
-                        <span class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-neutral-900 group-hover:text-[#3367A5] transition-colors font-['Questrial',sans-serif] shrink-0">
-                            <span data-lang-en="Explore Conveyor Integration" data-lang-id="Lihat Integrasi Konveyor">Explore Conveyor Integration</span>
-                            <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                            </svg>
-                        </span>
-                    </div>
-                </a>
 
             </div>
         </div>
     </section>
 
-    <!-- Section: Amplifying Industrial Potential Banner -->
-    <section
-        class="relative w-full bg-white pt-16 sm:pt-20 lg:pt-24 pb-8 sm:pb-10 text-center reveal-on-scroll overflow-hidden">
-        <!-- Seamless Smoky Dark Gradient / Shadow Transition from Section 3 (Dark) into Section 4 (White) -->
+    <!-- Section 3: Core Solutions — Engineered Automation Systems (Uniform 3x2 White Grid) -->
+    <section id="automation-portfolio" class="relative w-full bg-white text-black pt-24 sm:pt-28 lg:pt-32 pb-12 sm:pb-14 overflow-hidden">
+        <!-- Seamless Smoky Dark Gradient Transition from Section 2 (Black) into Section 3 (White) -->
         <div
             class="absolute top-0 left-0 right-0 h-12 sm:h-16 lg:h-20 bg-gradient-to-b from-black via-black/40 to-transparent pointer-events-none z-10">
         </div>
 
         <div class="container mx-auto px-6 sm:px-10 lg:px-16 relative z-10">
-            <h2 data-lang-en="Amplifying Industrial Potential" data-lang-id="Mengoptimalkan Potensi Industri"
-                class="text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-normal font-['Questrial',sans-serif] text-black leading-snug tracking-tight">
-                Amplifying Industrial Potential
-            </h2>
+            <!-- Section Header -->
+            <div class="pb-8 reveal-on-scroll">
+                <h2 data-lang-en="Engineered Automation Systems" data-lang-id="Sistem Otomasi Rekayasa"
+                    class="text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-gray-950 font-['Agrandir',sans-serif] tracking-tight leading-[1.15]">
+                    Engineered Automation Systems
+                </h2>
+            </div>
+
+            <!-- 2-Row Bento Grid: Row 1 (2 Flagship Colored Cards) + Row 2 (4 Soft-Tint Colored Cards), Zero Outline -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 sm:gap-5">
+
+                <!-- 01: PLC & Control Automation (Flagship Corporate Royal Blue) -->
+                <a href="{{ route('plc-progamming') }}"
+                    class="gat-bento-card gat-bento-card--blue group lg:col-span-6 rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5 shadow-[0_14px_34px_rgba(13,37,84,0.2)] reveal-on-scroll reveal-stagger-1"
+                    style="background: linear-gradient(135deg, #0D2554 0%, #244E81 55%, #3367A5 100%);">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-white/15 text-white flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75" />
+                                </svg>
+                            </div>
+                            <span class="text-xs font-bold tracking-widest text-white/45 font-['Poppins']">01</span>
+                        </div>
+                        <h3 data-lang-en="PLC &amp; Control Automation" data-lang-id="Otomasi PLC &amp; Kontrol"
+                            class="text-xl sm:text-2xl font-bold font-['Agrandir',sans-serif] text-white">
+                            PLC &amp; Control Automation
+                        </h3>
+                        <p data-lang-en="Multi-brand PLC programming (Siemens, Mitsubishi, Omron), custom electrical control panels, and synchronized HMI motion systems."
+                           data-lang-id="Pemrograman PLC multi-merek (Siemens, Mitsubishi, Omron), panel listrik kustom, dan kontrol gerak HMI tersinkronisasi."
+                            class="text-xs sm:text-sm text-slate-100/90 font-['Questrial',sans-serif] leading-relaxed mt-2">
+                            Multi-brand PLC programming (Siemens, Mitsubishi, Omron), custom electrical control panels, and synchronized HMI motion systems.
+                        </p>
+                    </div>
+                    <div class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-white font-['Questrial',sans-serif]">
+                        <span data-lang-en="Explore Automation" data-lang-id="Lihat Otomasi">Explore Automation</span>
+                        <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                    </div>
+                </a>
+
+                <!-- 02: Vision & Auto-Inspection (Flagship Deep Obsidian) -->
+                <a href="{{ route('inspection') }}"
+                    class="gat-bento-card gat-bento-card--dark group lg:col-span-6 rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5 shadow-[0_14px_34px_rgba(11,15,23,0.2)] reveal-on-scroll reveal-stagger-2"
+                    style="background: linear-gradient(135deg, #0B0F17 0%, #172030 100%);">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-[#3367A5]/25 text-[#7FB0EA] flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                </svg>
+                            </div>
+                            <span class="text-xs font-bold tracking-widest text-white/40 font-['Poppins']">02</span>
+                        </div>
+                        <h3 data-lang-en="Vision &amp; Auto-Inspection" data-lang-id="Sistem Visi &amp; Auto-Inspeksi"
+                            class="text-xl sm:text-2xl font-bold font-['Agrandir',sans-serif] text-white">
+                            Vision &amp; Auto-Inspection
+                        </h3>
+                        <p data-lang-en="Sub-micron dimensional measurement (&plusmn;0.001 mm accuracy) and high-speed 1D/2D optical barcode verification for inline QC."
+                           data-lang-id="Pengukuran dimensi sub-mikron (akurasi &plusmn;0,001 mm) dan verifikasi barcode optik 1D/2D berkecepatan tinggi."
+                            class="text-xs sm:text-sm text-slate-300 font-['Questrial',sans-serif] leading-relaxed mt-2">
+                            Sub-micron dimensional measurement (&plusmn;0.001 mm accuracy) and high-speed 1D/2D optical barcode verification for inline QC.
+                        </p>
+                    </div>
+                    <div class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#7FB0EA] group-hover:text-white transition-colors font-['Questrial',sans-serif]">
+                        <span data-lang-en="Explore Vision" data-lang-id="Lihat Vision">Explore Vision</span>
+                        <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                    </div>
+                </a>
+
+                <!-- 03: Strapping & Packaging (Soft Slate Colored Card) -->
+                <a href="{{ route('strapping') }}"
+                    class="gat-bento-card gat-bento-card--tint group lg:col-span-3 rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4 reveal-on-scroll reveal-stagger-1">
+                    <div>
+                        <div class="flex items-center justify-between mb-3.5">
+                            <div class="w-9 h-9 rounded-xl bg-white text-[#3367A5] flex items-center justify-center shadow-xs">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m21 7.5-9-5.25L3 7.5m18 0-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
+                                </svg>
+                            </div>
+                            <span class="text-[11px] font-bold tracking-widest text-[#3367A5]/60 font-['Poppins']">03</span>
+                        </div>
+                        <h3 data-lang-en="Strapping &amp; Packaging" data-lang-id="Strapping &amp; Pengemasan"
+                            class="text-base sm:text-lg font-bold font-['Agrandir',sans-serif] text-gray-950 group-hover:text-[#3367A5] transition-colors">
+                            Strapping &amp; Packaging
+                        </h3>
+                        <p data-lang-en="Heavy-duty battery welders (3200N), pneumatic sealers, and steel strap systems."
+                           data-lang-id="Alat strapping baterai (3200N), sealer pneumatik, dan tali baja industri."
+                            class="text-xs text-slate-600 font-['Questrial',sans-serif] leading-relaxed mt-1.5">
+                            Heavy-duty battery welders (3200N), pneumatic sealers, and steel strap systems.
+                        </p>
+                    </div>
+                    <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#3367A5] font-['Questrial',sans-serif]">
+                        <span data-lang-en="Explore" data-lang-id="Lihat Detail">Explore</span>
+                        <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                    </div>
+                </a>
+
+                <!-- 04: Coding & Marking (Soft Slate Colored Card) -->
+                <a href="{{ route('laser-marking') }}"
+                    class="gat-bento-card gat-bento-card--tint group lg:col-span-3 rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4 reveal-on-scroll reveal-stagger-2">
+                    <div>
+                        <div class="flex items-center justify-between mb-3.5">
+                            <div class="w-9 h-9 rounded-xl bg-white text-[#3367A5] flex items-center justify-center shadow-xs">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0 1 3.75 9.375v-4.5ZM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 0 1-1.125-1.125v-4.5ZM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0 1 13.5 9.375v-4.5Z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 6.75h.75v.75h-.75v-.75ZM6.75 16.5h.75v.75h-.75v-.75ZM16.5 6.75h.75v.75h-.75v-.75ZM13.5 13.5h.75v.75h-.75v-.75ZM13.5 19.5h.75v.75h-.75v-.75ZM19.5 13.5h.75v.75h-.75v-.75ZM19.5 19.5h.75v.75h-.75v-.75ZM16.5 16.5h.75v.75h-.75v-.75Z" />
+                                </svg>
+                            </div>
+                            <span class="text-[11px] font-bold tracking-widest text-[#3367A5]/60 font-['Poppins']">04</span>
+                        </div>
+                        <h3 data-lang-en="Coding &amp; Marking" data-lang-id="Koding &amp; Penandaan"
+                            class="text-base sm:text-lg font-bold font-['Agrandir',sans-serif] text-gray-950 group-hover:text-[#3367A5] transition-colors">
+                            Coding &amp; Marking
+                        </h3>
+                        <p data-lang-en="600 DPI Thermal Inkjet and fiber laser marking for lot codes &amp; serialization."
+                           data-lang-id="Printer TIJ 600 DPI dan laser marking untuk kode lot serta serialisasi."
+                            class="text-xs text-slate-600 font-['Questrial',sans-serif] leading-relaxed mt-1.5">
+                            600 DPI Thermal Inkjet and fiber laser marking for lot codes &amp; serialization.
+                        </p>
+                    </div>
+                    <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#3367A5] font-['Questrial',sans-serif]">
+                        <span data-lang-en="Explore" data-lang-id="Lihat Detail">Explore</span>
+                        <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                    </div>
+                </a>
+
+                <!-- 05: Industrial Software (Soft Slate Colored Card) -->
+                <a href="{{ route('software') }}"
+                    class="gat-bento-card gat-bento-card--tint group lg:col-span-3 rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4 reveal-on-scroll reveal-stagger-3">
+                    <div>
+                        <div class="flex items-center justify-between mb-3.5">
+                            <div class="w-9 h-9 rounded-xl bg-white text-[#3367A5] flex items-center justify-center shadow-xs">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
+                                </svg>
+                            </div>
+                            <span class="text-[11px] font-bold tracking-widest text-[#3367A5]/60 font-['Poppins']">05</span>
+                        </div>
+                        <h3 data-lang-en="Industrial Software" data-lang-id="Software Industri"
+                            class="text-base sm:text-lg font-bold font-['Agrandir',sans-serif] text-gray-950 group-hover:text-[#3367A5] transition-colors">
+                            Industrial Software
+                        </h3>
+                        <p data-lang-en="Real-time IoT telemetry dashboards, OEE analytics, trace &amp; track, and edge Vision AI."
+                           data-lang-id="Dashboard telemetri IoT real-time, analitik OEE, trace &amp; track, dan Vision AI."
+                            class="text-xs text-slate-600 font-['Questrial',sans-serif] leading-relaxed mt-1.5">
+                            Real-time IoT telemetry dashboards, OEE analytics, trace &amp; track, and edge Vision AI.
+                        </p>
+                    </div>
+                    <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#3367A5] font-['Questrial',sans-serif]">
+                        <span data-lang-en="Explore" data-lang-id="Lihat Detail">Explore</span>
+                        <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                    </div>
+                </a>
+
+                <!-- 06: Conveyor Integration (Soft Slate Colored Card) -->
+                <a href="{{ route('intergrator') }}"
+                    class="gat-bento-card gat-bento-card--tint group lg:col-span-3 rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4 reveal-on-scroll reveal-stagger-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-3.5">
+                            <div class="w-9 h-9 rounded-xl bg-white text-[#3367A5] flex items-center justify-center shadow-xs">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 0 0-10.026 0 1.106 1.106 0 0 0-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
+                                </svg>
+                            </div>
+                            <span class="text-[11px] font-bold tracking-widest text-[#3367A5]/60 font-['Poppins']">06</span>
+                        </div>
+                        <h3 data-lang-en="Conveyor Integration" data-lang-id="Integrasi Konveyor"
+                            class="text-base sm:text-lg font-bold font-['Agrandir',sans-serif] text-gray-950 group-hover:text-[#3367A5] transition-colors">
+                            Conveyor Integration
+                        </h3>
+                        <p data-lang-en="Anti-slip precision rollers, modular conveyors, and turnkey end-of-line handling."
+                           data-lang-id="Roller anti-selip presisi, konveyor modular, dan sistem handling siap pakai."
+                            class="text-xs text-slate-600 font-['Questrial',sans-serif] leading-relaxed mt-1.5">
+                            Anti-slip precision rollers, modular conveyors, and turnkey end-of-line handling.
+                        </p>
+                    </div>
+                    <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#3367A5] font-['Questrial',sans-serif]">
+                        <span data-lang-en="Explore" data-lang-id="Lihat Detail">Explore</span>
+                        <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                    </div>
+                </a>
+
+            </div>
         </div>
     </section>
 
-    <!-- Section 4: Feature Showcase (White Theme) -->
-    <section class="w-full bg-white text-black pt-4 sm:pt-6 pb-16 lg:pb-24">
+    <!-- Section 4: Technical Showcase — Amplifying Industrial Potential -->
+    <section class="w-full bg-white text-black pt-10 sm:pt-12 pb-16 lg:pb-20">
         <div class="container mx-auto px-6 sm:px-10 lg:px-16">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-                <!-- Video Column: 3D Animated Automation Simulation (VideoSection03.mp4) -->
-                <div class="w-full flex justify-center lg:justify-start reveal-on-scroll reveal-stagger-1">
+            <div class="mb-8 sm:mb-10 reveal-on-scroll">
+                <h2 data-lang-en="Amplifying Industrial Potential" data-lang-id="Mengoptimalkan Potensi Industri"
+                    class="text-2xl sm:text-3xl lg:text-[38px] font-extrabold font-['Agrandir',sans-serif] text-gray-950 leading-tight tracking-tight">
+                    Amplifying Industrial Potential
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <!-- Left Column: Video Simulation (VideoSection03.mp4) -->
+                <div class="lg:col-span-6 reveal-on-scroll reveal-stagger-1">
                     <div
-                        class="w-full max-w-xl xl:max-w-2xl bg-white rounded-3xl shadow-[0_20px_60px_rgba(0,0,0,0.08)] border border-gray-100 overflow-hidden">
+                        class="w-full bg-white rounded-3xl shadow-[0_18px_50px_rgba(0,0,0,0.08)] border border-gray-100 overflow-hidden">
                         <video autoplay loop muted playsinline preload="auto"
                             class="w-full h-auto aspect-video object-cover rounded-3xl block">
                             <source src="{{ asset('storage/VideoSection03.mp4') }}" type="video/mp4">
@@ -774,10 +501,10 @@
                     </div>
                 </div>
 
-                <!-- Content Column: SmartICS-Style Characteristics & Architecture Specifications -->
-                <div class="w-full max-w-xl xl:max-w-2xl reveal-on-scroll reveal-stagger-2 flex flex-col justify-start">
-                    <!-- Segmented Tab Switcher (SmartICS Inspired) -->
-                    <div class="w-full mb-3 sm:mb-4">
+                <!-- Right Column: Compact 4-Point Characteristics & Architecture Specifications -->
+                <div class="lg:col-span-6 reveal-on-scroll reveal-stagger-2 flex flex-col justify-start">
+                    <!-- Segmented Tab Switcher -->
+                    <div class="w-full mb-4">
                         <div class="grid grid-cols-2 p-1 bg-neutral-100 rounded-xl border border-neutral-200/80 font-['Agrandir',sans-serif]">
                             <button type="button" id="tab-btn-characteristics" onclick="switchSpecTab('characteristics')"
                                 data-lang-en="Characteristics" data-lang-id="Karakteristik"
@@ -792,110 +519,98 @@
                         </div>
                     </div>
 
-                    <!-- Tab 1: Characteristics (Product Performance & Specifications) -->
+                    <!-- Tab 1: Characteristics (4 Scannable Points) -->
                     <div id="tab-content-characteristics" class="w-full divide-y divide-gray-100 transition-opacity duration-300">
-                        <div class="py-2.5 sm:py-3 flex items-start gap-4">
-                            <span data-lang-en="Throughput &amp; Speed" data-lang-id="Kecepatan &amp; Kapasitas Siklus"
-                                class="w-[36%] text-xs sm:text-[13px] font-bold text-neutral-900 font-['Agrandir',sans-serif] tracking-tight shrink-0 leading-relaxed self-start">
+                        <div class="py-3 flex items-start gap-4">
+                            <span data-lang-en="Throughput &amp; Speed" data-lang-id="Kecepatan Siklus"
+                                class="w-[38%] text-xs sm:text-[13px] font-bold text-neutral-900 font-['Agrandir',sans-serif] shrink-0">
                                 Throughput &amp; Speed
                             </span>
-                            <span data-lang-en="High-speed cycle up to 800–1,200 pcs/min on machine vision inspection &amp; 60+ straps/min on packaging lines" data-lang-id="Siklus berkecepatan tinggi hingga 800–1.200 pcs/menit pada inspeksi vision &amp; 60+ tali/menit pada lini kemasan"
-                                class="w-[64%] text-xs sm:text-[13px] text-neutral-600 font-['Questrial',sans-serif] leading-relaxed self-start">
-                                High-speed cycle up to 800–1,200 pcs/min on machine vision inspection &amp; 60+ straps/min on packaging lines
+                            <span data-lang-en="800–1,200 pcs/min vision inspection &amp; 60+ straps/min packaging"
+                                data-lang-id="Inspeksi vision 800–1.200 pcs/menit &amp; strapping 60+ tali/menit"
+                                class="w-[62%] text-xs sm:text-[13px] text-neutral-600 font-['Questrial',sans-serif] leading-relaxed">
+                                800–1,200 pcs/min vision inspection &amp; 60+ straps/min packaging
                             </span>
                         </div>
-                        <div class="py-2.5 sm:py-3 flex items-start gap-4">
+                        <div class="py-3 flex items-start gap-4">
                             <span data-lang-en="Optical Precision" data-lang-id="Presisi Optik"
-                                class="w-[36%] text-xs sm:text-[13px] font-bold text-neutral-900 font-['Agrandir',sans-serif] tracking-tight shrink-0 leading-relaxed self-start">
+                                class="w-[38%] text-xs sm:text-[13px] font-bold text-neutral-900 font-['Agrandir',sans-serif] shrink-0">
                                 Optical Precision
                             </span>
-                            <span data-lang-en="Sub-micron dimensional tolerance up to &plusmn;0.001 mm with high-resolution matrix CMOS sensors and telecentric optics" data-lang-id="Toleransi dimensi sub-mikron hingga &plusmn;0,001 mm dengan sensor matrix CMOS resolusi tinggi dan optik telesentris"
-                                class="w-[64%] text-xs sm:text-[13px] text-neutral-600 font-['Questrial',sans-serif] leading-relaxed self-start">
-                                Sub-micron dimensional tolerance up to &plusmn;0.001 mm with high-resolution matrix CMOS sensors and telecentric optics
+                            <span data-lang-en="Sub-micron tolerance up to &plusmn;0.001 mm with telecentric CMOS optics"
+                                data-lang-id="Toleransi sub-mikron hingga &plusmn;0,001 mm dengan optik CMOS telesentris"
+                                class="w-[62%] text-xs sm:text-[13px] text-neutral-600 font-['Questrial',sans-serif] leading-relaxed">
+                                Sub-micron tolerance up to &plusmn;0.001 mm with telecentric CMOS optics
                             </span>
                         </div>
-                        <div class="py-2.5 sm:py-3 flex items-start gap-4">
-                            <span data-lang-en="Strapping Force" data-lang-id="Gaya Tarik Strapping"
-                                class="w-[36%] text-xs sm:text-[13px] font-bold text-neutral-900 font-['Agrandir',sans-serif] tracking-tight shrink-0 leading-relaxed self-start">
-                                Strapping Force
+                        <div class="py-3 flex items-start gap-4">
+                            <span data-lang-en="Strapping &amp; Coding" data-lang-id="Strapping &amp; Koding"
+                                class="w-[38%] text-xs sm:text-[13px] font-bold text-neutral-900 font-['Agrandir',sans-serif] shrink-0">
+                                Strapping &amp; Coding
                             </span>
-                            <span data-lang-en="Heavy-duty tension up to 3,500N–8,500N with rapid friction welding (0.2–3.5s) for PET, PP, and steel strap packaging" data-lang-id="Gaya tarik beban berat hingga 3.500N–8.500N dengan pengelasan gesek cepat (0,2–3,5 detik) untuk kemasan tali PET, PP, dan baja"
-                                class="w-[64%] text-xs sm:text-[13px] text-neutral-600 font-['Questrial',sans-serif] leading-relaxed self-start">
-                                Heavy-duty tension up to 3,500N–8,500N with rapid friction welding (0.2–3.5s) for PET, PP, and steel strap packaging
-                            </span>
-                        </div>
-                        <div class="py-2.5 sm:py-3 flex items-start gap-4">
-                            <span data-lang-en="Coding &amp; Marking" data-lang-id="Pencetakan Kode &amp; Penandaan"
-                                class="w-[36%] text-xs sm:text-[13px] font-bold text-neutral-900 font-['Agrandir',sans-serif] tracking-tight shrink-0 leading-relaxed self-start">
-                                Coding &amp; Marking
-                            </span>
-                            <span data-lang-en="600 DPI industrial TIJ inkjet &amp; fiber laser marking up to 100 m/min with dynamic QR, DataMatrix, and barcode printing" data-lang-id="TIJ inkjet industri 600 DPI &amp; penandaan laser serat hingga 100 m/menit dengan kode QR dinamis, DataMatrix, dan barcode"
-                                class="w-[64%] text-xs sm:text-[13px] text-neutral-600 font-['Questrial',sans-serif] leading-relaxed self-start">
-                                600 DPI industrial TIJ inkjet &amp; fiber laser marking up to 100 m/min with dynamic QR, DataMatrix, and barcode printing
+                            <span data-lang-en="3,500N–8,500N heavy strapping &amp; 600 DPI TIJ / fiber laser marking"
+                                data-lang-id="Strapping beban berat 3.500N–8.500N &amp; cetak TIJ 600 DPI / laser serat"
+                                class="w-[62%] text-xs sm:text-[13px] text-neutral-600 font-['Questrial',sans-serif] leading-relaxed">
+                                3,500N–8,500N heavy strapping &amp; 600 DPI TIJ / fiber laser marking
                             </span>
                         </div>
-                        <div class="py-2.5 sm:py-3 flex items-start gap-4">
-                            <span data-lang-en="Operational Uptime" data-lang-id="Keandalan Waktu Operasi"
-                                class="w-[36%] text-xs sm:text-[13px] font-bold text-neutral-900 font-['Agrandir',sans-serif] tracking-tight shrink-0 leading-relaxed self-start">
+                        <div class="py-3 flex items-start gap-4">
+                            <span data-lang-en="Operational Uptime" data-lang-id="Keandalan Operasi"
+                                class="w-[38%] text-xs sm:text-[13px] font-bold text-neutral-900 font-['Agrandir',sans-serif] shrink-0">
                                 Operational Uptime
                             </span>
-                            <span data-lang-en="Engineered for continuous 24/7 industrial production with deterministic PLC logic and Cat.3 E-Stop safety interlocks" data-lang-id="Dirancang untuk produksi industri kontinu 24/7 dengan logika PLC deterministik dan interlock pengaman E-Stop Cat.3"
-                                class="w-[64%] text-xs sm:text-[13px] text-neutral-600 font-['Questrial',sans-serif] leading-relaxed self-start">
-                                Engineered for continuous 24/7 industrial production with deterministic PLC logic and Cat.3 E-Stop safety interlocks
+                            <span data-lang-en="24/7 continuous production with deterministic PLC logic &amp; Cat.3 safety"
+                                data-lang-id="Produksi kontinu 24/7 dengan logika PLC deterministik &amp; keamanan Cat.3"
+                                class="w-[62%] text-xs sm:text-[13px] text-neutral-600 font-['Questrial',sans-serif] leading-relaxed">
+                                24/7 continuous production with deterministic PLC logic &amp; Cat.3 safety
                             </span>
                         </div>
                     </div>
 
-                    <!-- Tab 2: Architecture (Control Systems & Engineering Standards) -->
+                    <!-- Tab 2: Architecture (4 Scannable Points) -->
                     <div id="tab-content-architecture" class="w-full divide-y divide-gray-100 hidden transition-opacity duration-300">
-                        <div class="py-2.5 sm:py-3 flex items-start gap-4">
+                        <div class="py-3 flex items-start gap-4">
                             <span data-lang-en="PLC Platforms" data-lang-id="Platform PLC"
-                                class="w-[36%] text-xs sm:text-[13px] font-bold text-neutral-900 font-['Agrandir',sans-serif] tracking-tight shrink-0 leading-relaxed self-start">
+                                class="w-[38%] text-xs sm:text-[13px] font-bold text-neutral-900 font-['Agrandir',sans-serif] shrink-0">
                                 PLC Platforms
                             </span>
-                            <span data-lang-en="Mitsubishi (iQ-R/FX), Omron (NJ/NX/CP), Siemens (S7-1200/1500), and Keyence multi-brand controllers" data-lang-id="Pengendali multi-merek Mitsubishi (iQ-R/FX), Omron (NJ/NX/CP), Siemens (S7-1200/1500), dan Keyence"
-                                class="w-[64%] text-xs sm:text-[13px] text-neutral-600 font-['Questrial',sans-serif] leading-relaxed self-start">
-                                Mitsubishi (iQ-R/FX), Omron (NJ/NX/CP), Siemens (S7-1200/1500), and Keyence multi-brand controllers
+                            <span data-lang-en="Mitsubishi, Omron, Siemens (S7-1200/1500), and Keyence controllers"
+                                data-lang-id="Pengendali multi-merek Mitsubishi, Omron, Siemens, dan Keyence"
+                                class="w-[62%] text-xs sm:text-[13px] text-neutral-600 font-['Questrial',sans-serif] leading-relaxed">
+                                Mitsubishi, Omron, Siemens (S7-1200/1500), and Keyence controllers
                             </span>
                         </div>
-                        <div class="py-2.5 sm:py-3 flex items-start gap-4">
-                            <span data-lang-en="Fieldbus &amp; Protocols" data-lang-id="Protokol &amp; Fieldbus"
-                                class="w-[36%] text-xs sm:text-[13px] font-bold text-neutral-900 font-['Agrandir',sans-serif] tracking-tight shrink-0 leading-relaxed self-start">
+                        <div class="py-3 flex items-start gap-4">
+                            <span data-lang-en="Fieldbus &amp; Protocols" data-lang-id="Protokol &amp; I/O"
+                                class="w-[38%] text-xs sm:text-[13px] font-bold text-neutral-900 font-['Agrandir',sans-serif] shrink-0">
                                 Fieldbus &amp; Protocols
                             </span>
-                            <span data-lang-en="Profinet, EtherNet/IP, Modbus TCP/RTU, OPC UA Server, and discrete 24V PNP/NPN high-speed I/O" data-lang-id="Profinet, EtherNet/IP, Modbus TCP/RTU, Server OPC UA, dan I/O diskrit kecepatan tinggi 24V PNP/NPN"
-                                class="w-[64%] text-xs sm:text-[13px] text-neutral-600 font-['Questrial',sans-serif] leading-relaxed self-start">
-                                Profinet, EtherNet/IP, Modbus TCP/RTU, OPC UA Server, and discrete 24V PNP/NPN high-speed I/O
+                            <span data-lang-en="Profinet, EtherNet/IP, Modbus TCP/RTU, OPC UA &amp; 24V high-speed I/O"
+                                data-lang-id="Profinet, EtherNet/IP, Modbus TCP/RTU, OPC UA &amp; I/O kecepatan tinggi"
+                                class="w-[62%] text-xs sm:text-[13px] text-neutral-600 font-['Questrial',sans-serif] leading-relaxed">
+                                Profinet, EtherNet/IP, Modbus TCP/RTU, OPC UA &amp; 24V high-speed I/O
                             </span>
                         </div>
-                        <div class="py-2.5 sm:py-3 flex items-start gap-4">
-                            <span data-lang-en="Automated Rejection" data-lang-id="Pemisahan Reject Otomatis"
-                                class="w-[36%] text-xs sm:text-[13px] font-bold text-neutral-900 font-['Agrandir',sans-serif] tracking-tight shrink-0 leading-relaxed self-start">
+                        <div class="py-3 flex items-start gap-4">
+                            <span data-lang-en="Automated Rejection" data-lang-id="Pemisahan Reject"
+                                class="w-[38%] text-xs sm:text-[13px] font-bold text-neutral-900 font-['Agrandir',sans-serif] shrink-0">
                                 Automated Rejection
                             </span>
-                            <span data-lang-en="Pneumatic high-speed air-jet ejectors, pusher cylinders, and servo motorized sorting flapper gates" data-lang-id="Ejektor semburan angin pneumatik kecepatan tinggi, silinder pendorong, dan gerbang pemilah servo bermotor"
-                                class="w-[64%] text-xs sm:text-[13px] text-neutral-600 font-['Questrial',sans-serif] leading-relaxed self-start">
-                                Pneumatic high-speed air-jet ejectors, pusher cylinders, and servo motorized sorting flapper gates
+                            <span data-lang-en="High-speed air-jet ejectors, pneumatic pushers &amp; servo flapper gates"
+                                data-lang-id="Ejektor angin kecepatan tinggi, silinder pendorong &amp; gerbang pemilah servo"
+                                class="w-[62%] text-xs sm:text-[13px] text-neutral-600 font-['Questrial',sans-serif] leading-relaxed">
+                                High-speed air-jet ejectors, pneumatic pushers &amp; servo flapper gates
                             </span>
                         </div>
-                        <div class="py-2.5 sm:py-3 flex items-start gap-4">
-                            <span data-lang-en="Telemetry &amp; SCADA" data-lang-id="Telemetri &amp; SCADA"
-                                class="w-[36%] text-xs sm:text-[13px] font-bold text-neutral-900 font-['Agrandir',sans-serif] tracking-tight shrink-0 leading-relaxed self-start">
-                                Telemetry &amp; SCADA
+                        <div class="py-3 flex items-start gap-4">
+                            <span data-lang-en="Telemetry &amp; Safety" data-lang-id="Telemetri &amp; Keamanan"
+                                class="w-[38%] text-xs sm:text-[13px] font-bold text-neutral-900 font-['Agrandir',sans-serif] shrink-0">
+                                Telemetry &amp; Safety
                             </span>
-                            <span data-lang-en="Sub-second telemetry (&lt;100ms refresh latency) with real-time OEE tracking and central industrial touch HMI" data-lang-id="Telemetri sub-detik (latensi &lt;100ms) dengan pelacakan OEE real-time dan panel sentuh HMI industri terpusat"
-                                class="w-[64%] text-xs sm:text-[13px] text-neutral-600 font-['Questrial',sans-serif] leading-relaxed self-start">
-                                Sub-second telemetry (&lt;100ms refresh latency) with real-time OEE tracking and central industrial touch HMI
-                            </span>
-                        </div>
-                        <div class="py-2.5 sm:py-3 flex items-start gap-4">
-                            <span data-lang-en="Safety Architecture" data-lang-id="Arsitektur Keselamatan"
-                                class="w-[36%] text-xs sm:text-[13px] font-bold text-neutral-900 font-['Agrandir',sans-serif] tracking-tight shrink-0 leading-relaxed self-start">
-                                Safety Architecture
-                            </span>
-                            <span data-lang-en="Category 4 / PLe fail-safe interlocks, optoelectronic safety light curtains, and emergency halt circuits" data-lang-id="Interlock pengaman Category 4 / PLe, tirai cahaya keselamatan optoelektronik, dan sirkuit penghenti darurat"
-                                class="w-[64%] text-xs sm:text-[13px] text-neutral-600 font-['Questrial',sans-serif] leading-relaxed self-start">
-                                Category 4 / PLe fail-safe interlocks, optoelectronic safety light curtains, and emergency halt circuits
+                            <span data-lang-en="Sub-100ms OEE telemetry, central HMI, and PLe safety light curtains"
+                                data-lang-id="Telemetri OEE &lt;100ms, panel HMI terpusat, dan tirai pengaman PLe"
+                                class="w-[62%] text-xs sm:text-[13px] text-neutral-600 font-['Questrial',sans-serif] leading-relaxed">
+                                Sub-100ms OEE telemetry, central HMI, and PLe safety light curtains
                             </span>
                         </div>
                     </div>
@@ -953,6 +668,20 @@
                 requestAnimationFrame(raf);
             }
             requestAnimationFrame(raf);
+
+            // Smooth anchor scrolling via Lenis (syncs with sitewide smooth scroll)
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const id = this.getAttribute('href');
+                    if (id && id.length > 1) {
+                        const target = document.querySelector(id);
+                        if (target) {
+                            e.preventDefault();
+                            window.lenis.scrollTo(target, { offset: -80 });
+                        }
+                    }
+                });
+            });
         }
 
         // 2. Scroll Reveal Intersection Observer with Fail-safe
