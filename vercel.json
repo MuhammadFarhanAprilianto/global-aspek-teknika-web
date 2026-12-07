@@ -14,15 +14,12 @@
     },
     "routes": [
         {
-            "handle": "filesystem"
-        },
-        {
             "src": "/build/(.*)",
             "dest": "/public/build/$1",
             "check": true
         },
         {
-            "src": "/storage/(.*)",
+            "src": "/storage/(.*\\.(?:css|js|png|jpg|jpeg|gif|svg|ico|ttf|woff|woff2|eot|otf|webp|avif|mp4|webm|txt|json))$",
             "dest": "/public/storage/$1",
             "check": true
         },
