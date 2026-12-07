@@ -8,24 +8,13 @@
         "api/index.php": {
             "runtime": "vercel-php@0.7.4",
             "memory": 1024,
-            "maxDuration": 30,
-            "excludeFiles": "{public/storage/**,storage/app/public/**/*.mp4,storage/app/public/**/*.webm}"
+            "maxDuration": 30
         }
     },
     "routes": [
         {
             "src": "/build/(.*)",
-            "dest": "/public/build/$1",
-            "check": true
-        },
-        {
-            "src": "/storage/(.*\\.(?:css|js|png|jpg|jpeg|gif|svg|ico|ttf|woff|woff2|eot|otf|webp|avif|mp4|webm|txt|json))$",
-            "dest": "/public/storage/$1",
-            "check": true
-        },
-        {
-            "src": "/storage/(.*)",
-            "dest": "/api/index.php"
+            "dest": "/public/build/$1"
         },
         {
             "src": "/livewire/(.*)",
@@ -36,9 +25,8 @@
             "dest": "/api/index.php"
         },
         {
-            "src": "/(.*\\.(?:css|js|png|jpg|jpeg|gif|svg|ico|ttf|woff|woff2|eot|otf|webp|avif|mp4|webm|txt|json))$",
-            "dest": "/public/$1",
-            "check": true
+            "src": "/(.*\\.(?:css|js|png|jpg|jpeg|gif|svg|ico|ttf|woff|woff2|eot|otf|webp|avif|mp4|webm|txt|json|CSS|JS|PNG|JPG|JPEG|GIF|SVG|ICO|WEBP|AVIF|MP4|WEBM))$",
+            "dest": "/public/$1"
         },
         {
             "src": "/(.*)",
