@@ -617,7 +617,7 @@
                 <div class="animate-marquee-left flex items-center gap-6 sm:gap-10">
                     @foreach(array_merge($row1Logos, $row1Logos) as $brand)
                     <div class="flex items-center justify-center h-16 sm:h-20 px-6 sm:px-10 shrink-0 cursor-pointer">
-                        <img src="{{ asset('storage/logocus/' . $brand['file']) }}" alt="{{ $brand['name'] }}"
+                        <img src="{{ asset('storage/logocus/' . rawurlencode($brand['file'])) }}" alt="{{ $brand['name'] }}"
                             class="max-h-8 sm:max-h-11 w-auto max-w-[130px] sm:max-w-[170px] object-contain opacity-75 hover:opacity-100 hover:scale-110 transition-all duration-300 {{ $brand['class'] ?? '' }}">
                     </div>
                     @endforeach
@@ -627,7 +627,7 @@
                 <div class="animate-marquee-right flex items-center gap-6 sm:gap-10">
                     @foreach(array_merge($row2Logos, $row2Logos) as $brand)
                     <div class="flex items-center justify-center h-16 sm:h-20 px-6 sm:px-10 shrink-0 cursor-pointer">
-                        <img src="{{ asset('storage/logocus/' . $brand['file']) }}" alt="{{ $brand['name'] }}"
+                        <img src="{{ asset('storage/logocus/' . rawurlencode($brand['file'])) }}" alt="{{ $brand['name'] }}"
                             class="max-h-8 sm:max-h-11 w-auto max-w-[130px] sm:max-w-[170px] object-contain opacity-75 hover:opacity-100 hover:scale-110 transition-all duration-300 {{ $brand['class'] ?? '' }}">
                     </div>
                     @endforeach
@@ -637,7 +637,7 @@
                 <div class="animate-marquee-left-alt flex items-center gap-6 sm:gap-10">
                     @foreach(array_merge($row3Logos, $row3Logos) as $brand)
                     <div class="flex items-center justify-center h-16 sm:h-20 px-6 sm:px-10 shrink-0 cursor-pointer">
-                        <img src="{{ asset('storage/logocus/' . $brand['file']) }}" alt="{{ $brand['name'] }}"
+                        <img src="{{ asset('storage/logocus/' . rawurlencode($brand['file'])) }}" alt="{{ $brand['name'] }}"
                             class="max-h-8 sm:max-h-11 w-auto max-w-[130px] sm:max-w-[170px] object-contain opacity-75 hover:opacity-100 hover:scale-110 transition-all duration-300 {{ $brand['class'] ?? '' }}">
                     </div>
                     @endforeach

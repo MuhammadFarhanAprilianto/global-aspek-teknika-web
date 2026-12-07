@@ -77,7 +77,7 @@ class ProductAdminController extends Controller
             'specs_values' => 'nullable|array',
         ]);
 
-        $imagePath = 'products/default.jpg';
+        $imagePath = 'Logo_Perusahaan(1).png';
         if ($request->hasFile('image')) {
             $imagePath = app(\App\Services\SupabaseStorageService::class)->storeUploadedFile(
                 $request->file('image'),
@@ -133,7 +133,7 @@ class ProductAdminController extends Controller
         $imagePath = $product->image;
         if ($request->hasFile('image')) {
             $cloudStorage = app(\App\Services\SupabaseStorageService::class);
-            if ($product->image && $product->image !== 'products/default.jpg') {
+            if ($product->image && !in_array($product->image, ['products/default.jpg', 'Logo_Perusahaan(1).png'], true)) {
                 $cloudStorage->deleteStoredPath($product->image, 'public');
             }
             $imagePath = $cloudStorage->storeUploadedFile($request->file('image'), 'products', 'public');
@@ -186,7 +186,7 @@ class ProductAdminController extends Controller
     public function destroy(Product $product): RedirectResponse
     {
         $name = $product->name;
-        if ($product->image && $product->image !== 'products/default.jpg') {
+        if ($product->image && !in_array($product->image, ['products/default.jpg', 'Logo_Perusahaan(1).png'], true)) {
             app(\App\Services\SupabaseStorageService::class)->deleteStoredPath($product->image, 'public');
         }
         $product->delete();

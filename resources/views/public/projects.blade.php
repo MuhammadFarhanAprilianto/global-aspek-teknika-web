@@ -517,7 +517,7 @@
                 @endphp
                 @foreach (array_merge($row1Brands, $row1Brands) as $brand)
                     <div class="flex items-center justify-center h-16 sm:h-20 px-6 sm:px-10 shrink-0 cursor-pointer">
-                        <img src="{{ asset('storage/logocus/' . $brand['file']) }}" alt="{{ $brand['name'] }}"
+                        <img src="{{ asset('storage/logocus/' . rawurlencode($brand['file'])) }}" alt="{{ $brand['name'] }}"
                             class="max-h-8 sm:max-h-11 w-auto max-w-[130px] sm:max-w-[170px] object-contain opacity-85 hover:opacity-100 hover:scale-110 transition-all duration-300 filter drop-shadow {{ $brand['class'] ?? '' }}">
                     </div>
                 @endforeach
@@ -544,7 +544,7 @@
                 @endphp
                 @foreach (array_merge($row2Brands, $row2Brands) as $brand)
                     <div class="flex items-center justify-center h-16 sm:h-20 px-6 sm:px-10 shrink-0 cursor-pointer">
-                        <img src="{{ asset('storage/logocus/' . $brand['file']) }}" alt="{{ $brand['name'] }}"
+                        <img src="{{ asset('storage/logocus/' . rawurlencode($brand['file'])) }}" alt="{{ $brand['name'] }}"
                             class="max-h-8 sm:max-h-11 w-auto max-w-[130px] sm:max-w-[170px] object-contain opacity-85 hover:opacity-100 hover:scale-110 transition-all duration-300 filter drop-shadow {{ $brand['class'] ?? '' }}">
                     </div>
                 @endforeach
@@ -571,7 +571,7 @@
                 @endphp
                 @foreach (array_merge($row3Brands, $row3Brands) as $brand)
                     <div class="flex items-center justify-center h-16 sm:h-20 px-6 sm:px-10 shrink-0 cursor-pointer">
-                        <img src="{{ asset('storage/logocus/' . $brand['file']) }}" alt="{{ $brand['name'] }}"
+                        <img src="{{ asset('storage/logocus/' . rawurlencode($brand['file'])) }}" alt="{{ $brand['name'] }}"
                             class="max-h-8 sm:max-h-11 w-auto max-w-[130px] sm:max-w-[170px] object-contain opacity-85 hover:opacity-100 hover:scale-110 transition-all duration-300 filter drop-shadow {{ $brand['class'] ?? '' }}">
                     </div>
                 @endforeach

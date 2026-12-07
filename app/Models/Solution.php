@@ -64,6 +64,45 @@ class Solution extends Model
     }
 
     /**
+     * Resolve a verified public image URL with clean legacy preview mapping and safe fallback
+     */
+    public function imageUrl(): string
+    {
+        $legacyMap = [
+            'plc_preview.jpg' => 'plc_programming_ladder.webp',
+            'inspection_preview.jpg' => 'automated_vision_system.webp',
+            'software_preview.jpg' => 'scada_telemetry_system.webp',
+            'integrator_preview.jpg' => 'turnkey_integration.webp',
+            'laser_preview.jpg' => 'Laser Marking & Inkjet Printing.webp',
+            'strapping_preview.jpg' => 'strapping_panel_system.webp',
+        ];
+
+        $raw = trim((string) $this->image);
+        if ($raw !== '') {
+            if (str_starts_with($raw, 'http://') || str_starts_with($raw, 'https://')) {
+                return $raw;
+            }
+
+            $clean = ltrim($raw, '/');
+            if (str_starts_with($clean, 'storage/')) {
+                $clean = substr($clean, 8);
+            }
+            $clean = $legacyMap[$clean] ?? $clean;
+
+            if (
+                file_exists(base_path('storage/app/public/' . $clean)) ||
+                file_exists(public_path('storage/' . $clean)) ||
+                file_exists(storage_path('app/public/' . $clean))
+            ) {
+                $encoded = implode('/', array_map('rawurlencode', explode('/', $clean)));
+                return asset('storage/' . $encoded);
+            }
+        }
+
+        return asset('storage/Logo_Perusahaan(1).png');
+    }
+
+    /**
      * Sanitize stored icon_svg to prevent script/event-handler XSS when rendered inline.
      */
     public function safeIconHtml(): string
